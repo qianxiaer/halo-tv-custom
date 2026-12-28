@@ -19,4 +19,4 @@ Use the existing independent signing configuration for an upgrade with the same 
 
 ## 迁移说明（2026-12-28）
 
-本仓库由自建 Gitea（personal/halo-tv-custom，master 分支）迁移到 GitHub，连接器快照推送只包含文本文件：完整 git 历史保留在 Gitea 备份中；124 个二进制文件未迁入，包括应用图标、横幅、字体（inter.ttf / outfit.ttf）、音效、图片素材、测试证书（.der）和 `gradle/wrapper/gradle-wrapper.jar`。补回 `gradle-wrapper.jar` 之前 `./gradlew` 无法运行，图标/字体缺失时 Android 构建也会失败，需从 Gitea 备份或本机原仓补齐二进制文件后再构建。`.github/workflows/android-check.yml` 为 pull_request / 手动触发，推送本身不触发 CI。
+本仓库由自建 Gitea（personal/halo-tv-custom，master 分支）迁移到 GitHub，连接器快照推送只包含文本文件：完整 git 历史保留在 Gitea 备份中；124 个二进制文件未迁入，包括应用图标、横幅、字体（inter.ttf / outfit.ttf）、音效、图片素材、测试证书（.der）和 `gradle/wrapper/gradle-wrapper.jar`。补回 `gradle-wrapper.jar` 之前 `./gradlew` 无法运行，图标/字体缺失时 Android 构建也会失败，需从 Gitea 备份或本机原仓补齐二进制文件后再构建。`.github/workflows/android-check.yml` 因连接器无 workflows 权限未能迁入（单独推送实测 403），需仓库所有者手工添加该文件（内容在 Gitea 备份中）；其触发方式为 pull_request / 手动触发。
